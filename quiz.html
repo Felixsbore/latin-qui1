@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latin flervalg – øvingsquiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap">
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#555;--line:#8f8f8f;--acc:#000;--ok:#0b7a35;--okbg:#d9f2e2;--bad:#c4161c;--badbg:#fbdcdd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#0b0b0b;--ink:#fff;--mute:#a8a8a8;--line:#5a5a5a;--acc:#fff;--ok:#4ade80;--okbg:#0c2e1a;--bad:#ff6b6b;--badbg:#3a1010}}
+:root[data-theme="dark"]{--bg:#000;--card:#0b0b0b;--ink:#fff;--mute:#a8a8a8;--line:#5a5a5a;--acc:#fff;--ok:#4ade80;--okbg:#0c2e1a;--bad:#ff6b6b;--badbg:#3a1010}
+.hero{background:#000;color:#fff;border:1px solid var(--ink);border-radius:10px;text-align:center;padding:28px 12px 22px;margin:4px 0 22px}
+.hero h1{font-family:"UnifrakturMaguntia","Old English Text MT","Blackadder ITC",Georgia,serif;font-weight:400;font-size:clamp(38px,11vw,68px);line-height:1.05;letter-spacing:.01em;margin:0}
+.hero p{margin:10px 0 0;font:15px/1.3 Georgia,serif;color:#cfcfcf;font-style:italic}
+h2{font:600 22px/1.2 Georgia,serif;margin:0 0 4px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+p.sub{color:var(--mute);margin:0 0 20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+label.row{display:flex;gap:10px;align-items:center;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 14px;font:inherit;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+button.go{background:var(--acc);color:var(--bg);border:0;border-radius:8px;padding:12px 20px;font-family:inherit;font-weight:600;font-size:17px;cursor:pointer}
+button.go:disabled{opacity:.4;cursor:default}
+button.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}
+button:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:flex;justify-content:space-between;color:var(--mute);font-size:15px;margin-bottom:8px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+.tag{color:var(--mute);font-size:14px;margin-bottom:6px}
+.q{font:600 20px/1.4 Georgia,serif;margin:0 0 16px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt b{min-width:1.6em;color:var(--acc)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{min-height:1.5em;margin:12px 0;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.big{font:600 40px/1 Georgia,serif;margin:6px 0}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev small{color:var(--mute)}
+.hide{display:none}
+html{-webkit-text-size-adjust:100%}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.opt,.chip,button.go,button.ghost{min-height:48px}
+.opt{align-items:center;overflow-wrap:anywhere}
+@media (max-width:560px){
+main{padding:12px 12px calc(96px + env(safe-area-inset-bottom,0px))}
+html,body{font-size:16px}
+.panel{padding:14px}
+.hero{padding:22px 8px 16px;margin-bottom:16px}
+.q{font-size:18px}
+.chip{flex:1 1 40%;text-align:center}
+#start button.go,#done button.go,#done button.ghost{width:100%;margin-bottom:8px}
+#next{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;min-height:54px;z-index:5;box-shadow:0 0 0 3px var(--bg)}
+}
+</style></head><body><main>
+<header class="hero"><h1>Carthago delenda est</h1></header>
+<h2>Latin flervalg</h2>
+<p class="sub">120 spørsmål fra EKS1–EKS4. Trykk på et svar for å se fasit med en gang.</p>
+
+<section id="start" class="panel">
+<div>Velg eksamen</div>
+<div class="chips" id="chips"></div>
+<label class="row"><input type="checkbox" id="shuf"> Bland rekkefølgen (av som standard)</label>
+<button class="go" id="begin">Start</button>
+</section>
+
+<section id="quiz" class="panel hide">
+<div class="top"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="tag" id="tag"></div>
+<p class="q" id="qt"></p>
+<div id="opts"></div>
+<div class="fb" id="fb" aria-live="polite"></div>
+<button class="go" id="next" disabled>Neste</button>
+</section>
+
+<section id="done" class="panel hide">
+<div>Ferdig</div>
+<div class="big" id="final"></div>
+<p id="pct" class="sub"></p>
+<div id="wrong"></div>
+<p><button class="go" id="again">Ta feil svar på nytt</button> <button class="ghost" id="home">Til start</button></p>
+</section>
+</main>
+<script>
+const DATA=[{"e": 1, "n": 1, "q": "Hvilket av følgende ord er et substantiv?", "o": ["etiam", "promittens", "auxilia", "deseruerat"], "k": 2}, {"e": 1, "n": 2, "q": "Hvilket av følgende ord er verb?", "o": ["abiens", "contra", "anno", "romanorum"], "k": 0}, {"e": 1, "n": 3, "q": "Hvilket av følgende ord er ikke et substantiv?", "o": ["anno", "equitum", "abiens", "consu"], "k": 2}, {"e": 1, "n": 4, "q": "Hvilket av følgende ord er ikke et verb?", "o": ["venit", "pugnavit", "ire", "condicione"], "k": 3}, {"e": 1, "n": 5, "q": "Hvilket av følgende ord er ikke et substantiv?", "o": ["anulorum", "iusserunt", "elephanti", "condicione"], "k": 1}, {"e": 1, "n": 6, "q": "Hvilket av følgende ord er verb?", "o": ["Hannibalem", "multae", "esse", "gravius"], "k": 2}, {"e": 1, "n": 7, "q": "Hvilket av følgende substantiver står i genitiv?", "o": ["consulis", "consule", "exercitu", "occasione"], "k": 0}, {"e": 1, "n": 8, "q": "Hvilket av følgende substantiver står i ablativ?", "o": ["consules", "senatu", "nobiles", "viri"], "k": 1}, {"e": 1, "n": 9, "q": "Hvilket av følgende substantiver står i ablativ?", "o": ["pugnam", "consuli", "urbe", "pars"], "k": 2}, {"e": 1, "n": 10, "q": "Hvilket av følgende substantiver står i akkusativ?", "o": ["pugnam", "senatorum", "exercitu", "frater"], "k": 0}, {"e": 1, "n": 11, "q": "Hvilken kasus er står re cognita i?", "o": ["nominativ", "akkusativ", "dativ", "ablativ"], "k": 3}, {"e": 1, "n": 12, "q": "Hvilken kasus er ea i setningen «In ea pugna tria milia Afrorum pereunt»?", "o": ["nominativ", "akkusativ", "ablativ", "dativ"], "k": 2}, {"e": 1, "n": 13, "q": "Hvilket av følgende pronomener står i genitiv?", "o": ["hac", "eum", "eius", "ipse"], "k": 2}, {"e": 1, "n": 14, "q": "Hvilket av følgende ord står i flertall/pluralis?", "o": ["exercitu", "re", "ducem", "multas"], "k": 3}, {"e": 1, "n": 15, "q": "Hvilket av følgende setningsledd inneholder et preposisjonsuttrykk?", "o": ["Anno quarto postquam", "ad Italiam", "Hannibal", "venit."], "k": 1}, {"e": 1, "n": 16, "q": "Hvilken type ablativ er quo tempore?", "o": ["Tidens ablativ", "Måtens ablativ", "Midlets ablativ", "Stedets ablativ"], "k": 0}, {"e": 1, "n": 17, "q": "Hvilket av følgende setningsledd inneholder et preposisjonsuttrykk?", "o": ["Quo tempore etiam", "rex Macedoniae Phillipus", "ad eum", "legatos misit"], "k": 2}, {"e": 1, "n": 18, "q": "Konstruksjonen comisso proelio i setningen «Comisso proelio, fugatis suis ipse vulneratus in castra rediit» kalles", "o": ["absolutt akkusativ", "nominativ med infinitiv", "absolutt ablativ", "akkusativ med infinitiv"], "k": 2}, {"e": 1, "n": 19, "q": "Hvilket av følgende setningsledd inneholder et preposisjonsuttrykk?", "o": ["Sempronius Gracchus", "et ipse", "confligit", "apud Trebiam amnem"], "k": 3}, {"e": 1, "n": 20, "q": "Hvilket av følgende verb står i passiv?", "o": ["mittuntur", "monuit", "vincerent", "essent"], "k": 0}, {"e": 1, "n": 21, "q": "Hvilke(t) av følgende verb står i konjunktiv?", "o": ["occurrit", "succedunt", "sauciatur", "esset"], "k": 3}, {"e": 1, "n": 22, "q": "Hvilket av følgende verb er partisipp?", "o": ["mittuntur", "periit", "confligit", "abiens"], "k": 3}, {"e": 1, "n": 23, "q": "Hvilket av følgende verb står i passiv?", "o": ["obtulit", "vincitur", "interfecit", "monuit"], "k": 1}, {"e": 1, "n": 24, "q": "Hvilket av følgende verb står i konjunktiv?", "o": ["potuissent", "monuit", "interfecit", "vincitur"], "k": 0}, {"e": 1, "n": 25, "q": "Hvilket av følgende verb er partisipp?", "o": ["pugnatum", "habere", "succedunt", "habere"], "k": 0}, {"e": 1, "n": 26, "q": "Hvilket av følgende verb står i passiv?", "o": ["sollicitata", "deseruerat", "vincerent", "fuerat"], "k": 0}, {"e": 1, "n": 27, "q": "Hvilket av følgende verb står i presens?", "o": ["acciperet", "vincerent", "transtulerunt", "vincitur"], "k": 3}, {"e": 1, "n": 28, "q": "Hvilket av følgende verb står i konjunktiv?", "o": ["misit", "acciperet", "iusserunt", "pugnavit"], "k": 1}, {"e": 1, "n": 29, "q": "I setningen «Inde ad Tusciam veniens Hannibal Flaminio consuli occurrit» opptrer hvilke kasus?", "o": ["akkusativ, genitiv, og dativ", "nominativ, akkusativ, og dativ", "nominativ, genitiv, og ablativ", "genitiv, dativ, og ablativ"], "k": 1}, {"e": 1, "n": 30, "q": "Hvilke grammatiske tider finner vi i setningen, «Post eam pugnam multae Italiae civitates, quae Romanis paruerant, se ad Hannibalem transtulerunt.»?", "o": ["presens og imperfektum", "presens og perfektum", "perfektum og pluskvamperfektum", "perfektum og futurum"], "k": 2}, {"e": 2, "n": 1, "q": "Hvilket av følgende ord er et substantiv?", "o": ["venientum", "exercitu", "fuerant", "ita"], "k": 1}, {"e": 2, "n": 2, "q": "Hvilket av følgende substantiver står i genitiv?", "o": ["Hannibal", "consulum", "civitatem", "annos"], "k": 1}, {"e": 2, "n": 3, "q": "Hvilket av følgende adjektiver står i superlativ?", "o": ["multos", "ingens", "nobilissima", "magna"], "k": 2}, {"e": 2, "n": 4, "q": "Hvilke kasus finner vi i setningsleddet cum rege Asiae Attalo?", "o": ["Nominativ, akkusativ, og genitiv", "Genitiv og ablativ", "Dativ og ablativ", "Bare ablativ"], "k": 1}, {"e": 2, "n": 5, "q": "Hvilken konstruksjon er P. Sulpicio Cn. Fulvio consulibus?", "o": ["Akkusativ med infinitiv", "Nominativ med infinitiv", "Gerundium", "Absolutt ablativ"], "k": 3}, {"e": 2, "n": 6, "q": "Hvilket av følgende setningsledd inneholder ikke et preposisjonsuttrykk?", "o": ["In Italia", "contra Hannibalem et", "contra fratrem", "eius Hasdrubalem."], "k": 3}, {"e": 2, "n": 7, "q": "Hvilket av følgende nominalformer står i ablativ?", "o": ["casu", "miliarum", "eius", "pars"], "k": 0}, {"e": 2, "n": 8, "q": "Hvilken tid, person og tall er verbet habebant?", "o": ["Presens, 3. person, flertall", "Imperfektum, 3. person, flertall", "Presens, 3. person, entall", "Perfektum, 2. person, flertall"], "k": 1}, {"e": 2, "n": 9, "q": "Hva er subjekt i setningen: «A fratre eius Hasdrubale ambo Scipiones interficiuntur»?", "o": ["fratre", "Hasdrubale", "eius", "Scipiones"], "k": 3}, {"e": 2, "n": 10, "q": "Hvilket kasus styres i preposisjonsuttrykket per multos annos?", "o": ["ablativ", "dativ", "genitiv", "akkusativ"], "k": 3}, {"e": 2, "n": 11, "q": "Hvilket ordklasse tilhører ordet mox?", "o": ["Verb", "Substantiv", "Adjektiv", "Adverb"], "k": 3}, {"e": 2, "n": 12, "q": "Hvilket av de følgende substantiver betyr «by, en mindre by, småby, borg, eller festning»?", "o": ["amicitiam", "consulem", "oppidum", "hominum"], "k": 2}, {"e": 2, "n": 13, "q": "Hva betyr den enklitiske konjunksjonen -que i f.eks. eumque?", "o": ["«og»", "«men»", "«og ikke»", "«mens»"], "k": 0}, {"e": 2, "n": 14, "q": "I hvilken kasus står uttrykket uno animo?", "o": ["Nominativ", "Akkusativ", "Genitiv", "Ablativ"], "k": 3}, {"e": 2, "n": 15, "q": "Hvilket verb er erat en form av?", "o": ["erado", "eradico", "sum", "sumo"], "k": 2}, {"e": 2, "n": 16, "q": "Hvilket av følgende verb står i flertall/pluralis?", "o": ["venerat", "coeperant", "recepit", "mansit"], "k": 1}, {"e": 2, "n": 17, "q": "Hvilket av følgende verb er i passiv?", "o": ["interficiuntur", "mansit", "venerat", "expugnavit"], "k": 0}, {"e": 2, "n": 18, "q": "Hvilket av følgende verb står i perfektum?", "o": ["fuerant", "accessit", "fuerat", "erant"], "k": 1}, {"e": 2, "n": 19, "q": "Hvilket av følgende pronomener står i genitiv?", "o": ["quo", "eius", "quam", "se"], "k": 1}, {"e": 2, "n": 20, "q": "Hvilket av følgende substantiver står i dativ?", "o": ["consule", "nobilibus", "rege", "equites"], "k": 1}, {"e": 2, "n": 21, "q": "Hvilket av følgende verb står i pluskvamperfektum?", "o": ["cepit", "mansit", "fuerant", "erant"], "k": 2}, {"e": 2, "n": 22, "q": "Hvilket av følgende verbformer er ikke et partisipp?", "o": ["capti", "decepti", "regressus", "misit"], "k": 3}, {"e": 2, "n": 23, "q": "Hvilket av følgende verb står i passiv?", "o": ["fecit", "misit", "recepta", "expugnavit"], "k": 2}, {"e": 2, "n": 24, "q": "Hvilke(t) av følgende ledd inneholder både et substantiv i genitiv og i akkusativ?", "o": ["Laevinus in Macedonia", "Graecia populis", "Afrorum ducem", "rege Assiae Attalo"], "k": 2}, {"e": 2, "n": 25, "q": "Hvilket av følgende ord er et pronomen?", "o": ["multos", "fratre", "ingens", "quam"], "k": 3}, {"e": 2, "n": 26, "q": "Hvilket av følgende verb står i aktiv?", "o": ["fuerat", "vincitur", "decepti", "pugnabatur"], "k": 0}, {"e": 2, "n": 27, "q": "Hvilket av følgende ord er adverb?", "o": ["interea", "vir", "sua", "posteriore"], "k": 0}, {"e": 2, "n": 28, "q": "Hvilket av følgende adjektiver står i komparativ grad?", "o": ["Graecos", "nobilissimos", "maximam", "magis"], "k": 3}, {"e": 2, "n": 29, "q": "Hvilket av følgende uttrykk står i ablativ?", "o": ["sua aetate", "annos quattor", "per multos annos", "ad Hispanias"], "k": 0}, {"e": 2, "n": 30, "q": "Hvilket uttrykk utgjør subjektet i setningen «Nam Claudius Marcellus consul ab Hannibale occisus est»?", "o": ["Nam", "ab Hannibale", "Claudius Marcellus consul", "occisus est"], "k": 2}, {"e": 3, "n": 1, "q": "Hvilket av de følgende ord er et substantiv?", "o": ["interea", "copiae", "erant", "ibi"], "k": 1}, {"e": 3, "n": 2, "q": "Hvilket av de følgende ord er et verb?", "o": ["etiam", "qua", "retulit", "prius"], "k": 2}, {"e": 3, "n": 3, "q": "Hvilket av følgende ord er et adjektiv?", "o": ["magnum", "poposcit", "non", "obsides"], "k": 0}, {"e": 3, "n": 4, "q": "Hvilket av følgende ord står i nominativ?", "o": ["Senam", "civitatem", "quo", "Hannibal"], "k": 3}, {"e": 3, "n": 5, "q": "Hvilket av følgende substantiver står i genitiv?", "o": ["ingentes", "argenti", "fratrem", "consulibus"], "k": 1}, {"e": 3, "n": 6, "q": "Hvilket av følgende ord er ikke et verb?", "o": ["evocavit", "veniens", "diffidere", "animus"], "k": 3}, {"e": 3, "n": 7, "q": "Hvilket av følgende ord er ikke et adverb?", "o": ["eodem", "tamen", "atque", "iam"], "k": 2}, {"e": 3, "n": 8, "q": "Hvilket av følgende ord er et pronomen?", "o": ["quo", "obsides", "non", "contra"], "k": 0}, {"e": 3, "n": 9, "q": "Hvilken av følgende kasus er substantivet amicitiam?", "o": ["nominativ", "akkusativ", "genitiv", "dativ"], "k": 1}, {"e": 3, "n": 10, "q": "Hvilken kasus er substantivet hominum?", "o": ["nominativ", "akkusativ", "genitiv", "dativ"], "k": 2}, {"e": 3, "n": 11, "q": "Hvilken av følgende kasus er substantivet proelio?", "o": ["nominativ", "akkusativ", "genitiv", "ablativ"], "k": 3}, {"e": 3, "n": 12, "q": "Hvilket av følgende ledd inneholder et preposisjonsuttrykk?", "o": ["desperans Hannibal", "Hispanias", "contra Scipionem", "posse retineri"], "k": 2}, {"e": 3, "n": 13, "q": "Hvilket av følgende ord er i flertall/pluralis?", "o": ["Maximus", "militibus", "pugnatum", "vendidit"], "k": 1}, {"e": 3, "n": 14, "q": "Konstruksjonen occisis duobus Scipionisbus i setningen «occisis duobus Scipionibus nullus Romanus dux erat» kalles:", "o": ["absolutt ablativ", "nominativ med infinitiv", "akkusativ med infinitiv", "perifrastisk konjugasjon"], "k": 0}, {"e": 3, "n": 15, "q": "Hvilken type akkusativ er Romam i setningen «Is Romam cum ingenti gloria venit»?", "o": ["akkusativ ved direkte objekt", "henseendets akkusativ", "retningens akkusativ", "akkusativ med infinitiv"], "k": 2}, {"e": 3, "n": 16, "q": "Hvilke kasus finner vi i setningen “ubi occisis duobus Scipionibus nullus Romanus dux erat”?", "o": ["nominativ og akkusativ", "akkusativ og genitiv", "nominativ og ablativ", "akkusativ og ablativ"], "k": 2}, {"e": 3, "n": 17, "q": "Hvilken kasus står Carthaginem i?", "o": ["nominativ", "akkusativ", "genitiv", "dativ"], "k": 1}, {"e": 3, "n": 18, "q": "Hvilken av følgende kasus står Hispaniae i?", "o": ["nominativ", "akkusativ", "genitiv", "ablativ"], "k": 2}, {"e": 3, "n": 19, "q": "Hvilket av følgende ledd inneholder et preposisjonsuttrykk?", "o": ["Magonem etiam,", "quem Romam", "cum aliis", "mittit."], "k": 2}, {"e": 3, "n": 20, "q": "Hvilket av følgende verb står i pluskvamperfektum?", "o": ["mittitur", "gesserat", "capit", "habebant"], "k": 1}, {"e": 3, "n": 21, "q": "Hvilket av følgende verb står i imperfektum?", "o": ["acceperant", "habebant", "transierunt", "reddidit"], "k": 1}, {"e": 3, "n": 22, "q": "Hvilket av følgende verb står i passiv?", "o": ["mittitur", "capit", "habebant", "fuit"], "k": 0}, {"e": 3, "n": 23, "q": "Hvilket av følgende verb står i perfektum?", "o": ["gesserat", "acceperant", "erant", "fuit"], "k": 3}, {"e": 3, "n": 24, "q": "Hvilket av følgende ord er et partisipp?", "o": ["occisus", "omnium", "retulit", "dediderunt"], "k": 0}, {"e": 3, "n": 25, "q": "Hvilke tider finner vi i setningen “Scipio mittitur, ubi nullus Romanus dux erat”?", "o": ["Presens og imperfektum", "Presens og perfektum", "Imperfektum og perfektum", "Perfektum og pluskvamperfektum"], "k": 0}, {"e": 3, "n": 26, "q": "Hvilke av følgende ord står i superlativ grad?", "o": ["magno", "primus", "maxima", "ingenti"], "k": 2}, {"e": 3, "n": 27, "q": "Hvilket av følgende verb er et partisipp?", "o": ["evocavit", "posse", "retineri", "veniens"], "k": 3}, {"e": 3, "n": 28, "q": "Hvilket av følgende verb står i flertall/pluralis?", "o": ["accessit", "venit", "veniens", "evocaverunt"], "k": 3}, {"e": 3, "n": 29, "q": "Hvilket av følgende ord er et pronomen?", "o": ["is", "regem", "proelio", "anno"], "k": 0}, {"e": 3, "n": 30, "q": "I setningen “Hannibal diffidere iam de belli coepit eventu”, hva er det direkte objekt til coepit?", "o": ["Hannibal", "diffidere", "iam", "de belli eventu"], "k": 1}, {"e": 4, "n": 1, "q": "Hvilket av de følgende ord er et substantiv?", "o": ["desperans", "contra", "posse", "fratrem"], "k": 3}, {"e": 4, "n": 2, "q": "Hvilket av de følgende ord er et substantiv?", "o": ["consulibus", "quae", "tenebantur", "adeo"], "k": 0}, {"e": 4, "n": 3, "q": "Hvilket av de følgende ord er et verb?", "o": ["ipse", "Scipio", "deserit", "quam"], "k": 2}, {"e": 4, "n": 4, "q": "Hvilket av de følgende ord er et pronomen?", "o": ["in", "qui", "multa", "bene"], "k": 1}, {"e": 4, "n": 5, "q": "Hvilket av de følgende ord er et adjektiv?", "o": ["secundo", "proelio", "castra", "capit"], "k": 0}, {"e": 4, "n": 6, "q": "Hvilket av de følgende substantiver står i akkusativ?", "o": ["pax", "legati", "urbe", "senatum"], "k": 3}, {"e": 4, "n": 7, "q": "Hvilket av de følgende ord står i genitiv?", "o": ["Hannibal", "Scipio", "Carthaginiensium", "Romam"], "k": 2}, {"e": 4, "n": 8, "q": "Hvilket av de følgende ord er ikke et substantiv?", "o": ["consul", "re", "spolis", "eius"], "k": 3}, {"e": 4, "n": 9, "q": "Hvilket av de følgende ord er ikke en preposisjon?", "o": ["in", "et", "cum", "a(b)"], "k": 1}, {"e": 4, "n": 10, "q": "Hvilket av de følgende ord er ikke et adverb?", "o": ["bene", "adeo", "etiam", "ut"], "k": 3}, {"e": 4, "n": 11, "q": "Hvilket av følgende ledd er et preposisjonsuttrykk?", "o": ["quos captos", "Scipio circumduci", "per castra", "iussit"], "k": 2}, {"e": 4, "n": 12, "q": "Hvilket av følgende ord står i flertall/pluralis?", "o": ["condicionibus", "pacem", "ventum", "infertur"], "k": 0}, {"e": 4, "n": 13, "q": "Hvilket av følgende ledd er et preposisjonsuttrykk?", "o": ["Interim Hannibale veniente", "ad Africam", "pax", "turbata est"], "k": 1}, {"e": 4, "n": 14, "q": "I bisetningen “Cum ventum esset ad colloquium,” hvilken ordklasse er cum?", "o": ["substantiv", "verb", "subjunksjon", "preposisjon"], "k": 2}, {"e": 4, "n": 15, "q": "Hvilke kasus finner vi i setningen “Interim Hannibale veniente ad Africam pax turbata est”?", "o": ["nominativ, akkusativ, og genitiv", "nominativ, akkusativ, og dativ", "nominativ, akkusativ, og ablativ", "nominativ, genitiv, og ablativ"], "k": 2}, {"e": 4, "n": 16, "q": "Hvilken kasus er castris?", "o": ["nominativ", "akkusativ", "genitiv", "dativ/ablativ"], "k": 3}, {"e": 4, "n": 17, "q": "Hvilken kasus er Hannibalis?", "o": ["nominativ", "akkusativ", "genitiv", "dativ"], "k": 2}, {"e": 4, "n": 18, "q": "Hvilken konstruksjon er “Q. Caecilio [et] L. Valerio consulibus”?", "o": ["absolutt ablativ", "akkusativ med infinitiv", "nominativ med infinitiv", "preposisjonsuttrykk"], "k": 0}, {"e": 4, "n": 19, "q": "Hvilken deklinasjon tilhører consul, genitiv consulis?", "o": ["1. deklinasjon (a-stamme)", "2. deklinasjon (o-stamme)", "3. deklinasjon (i- eller konsontantstamme)", "4. deklinasjon (u-stamme)"], "k": 2}, {"e": 4, "n": 20, "q": "Hvilket av følgende verb står i presens?", "o": ["venerat", "putaretur", "capit", "factus"], "k": 2}, {"e": 4, "n": 21, "q": "Hvilket av følgende verb står i pluskvamperfektum?", "o": ["coniunxerat", "invadit", "iubetur", "vastabat"], "k": 0}, {"e": 4, "n": 22, "q": "Hvilket av følgende verb står i passiv?", "o": ["deserit", "egerat", "invadit", "iubetur"], "k": 3}, {"e": 4, "n": 23, "q": "Hvilket av følgende verb står i imperfektum?", "o": ["putaretur", "deserit", "invadit", "interficit"], "k": 0}, {"e": 4, "n": 24, "q": "Hvilket av følgende verb står i imperfektum?", "o": ["vastabat", "petiverunt", "datae sunt", "iussit"], "k": 0}, {"e": 4, "n": 25, "q": "Hvilket av følgende verb er et partisipp?", "o": ["facta", "iusserunt", "esset", "misit"], "k": 0}, {"e": 4, "n": 26, "q": "Hvilket av følgende verb står i konjunktiv?", "o": ["iussit", "capti sunt", "vidissent", "fuit"], "k": 2}, {"e": 4, "n": 27, "q": "Hvilket av følgende verb står i infinitiv?", "o": ["triumphavit", "coeptus", "appellari", "est"], "k": 2}, {"e": 4, "n": 28, "q": "Hvilket av følgende verb står i presens?", "o": ["facta", "pugnare", "ventum", "vastabat"], "k": 1}, {"e": 4, "n": 29, "q": "Hvilken funksjon har ducem Afrorum i setningen “Is in Africa contra Hannonem, ducem Afrorum, pugnat”?", "o": ["subjekt", "adverbial", "apposisjon", "indirekte objekt"], "k": 2}, {"e": 4, "n": 30, "q": "Hvilke tider finner vi i setningen “Finem accepit Punicum bellum post annum nonum decimum, quam coeperat”?", "o": ["presens og imperfektum", "presens og perfektum", "imperfektum og perfektum", "perfektum og pluskvamperfektum"], "k": 3}];
+const L=["A","B","C","D"];
+const $=id=>document.getElementById(id);
+let sel=new Set(["1","2","3","4"]),pool=[],i=0,ok=0,wrong=[],locked=false;
+function chips(){
+  const c=$("chips");c.innerHTML="";
+  [["1","EKS1"],["2","EKS2"],["3","EKS3"],["4","EKS4"]].forEach(([k,n])=>{
+    const b=document.createElement("button");b.className="chip";b.textContent=n;
+    b.setAttribute("aria-pressed",sel.has(k));
+    b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);chips();$("begin").disabled=!sel.size};
+    c.appendChild(b);
+  });
+}
+function shuffle(a){a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+function show(id){["start","quiz","done"].forEach(s=>$(s).classList.toggle("hide",s!==id))}
+function begin(list){
+  pool=list;i=0;ok=0;wrong=[];show("quiz");render();
+}
+function render(){
+  const d=pool[i];locked=false;window.scrollTo(0,0);
+  $("pos").textContent="Spørsmål "+(i+1)+" av "+pool.length;
+  $("score").textContent="Riktig: "+ok;
+  $("bar").style.width=(i/pool.length*100)+"%";
+  $("tag").textContent="EKS"+d.e+", nr. "+d.n;
+  $("qt").textContent=d.q;
+  const o=$("opts");o.innerHTML="";
+  d.o.forEach((t,k)=>{
+    const b=document.createElement("button");b.className="opt";
+    b.innerHTML="<b>"+L[k]+"</b><span></span>";b.lastChild.textContent=t;
+    b.onclick=()=>pick(k);o.appendChild(b);
+  });
+  $("fb").textContent="";$("fb").className="fb";
+  $("next").disabled=true;
+  $("next").textContent=i==pool.length-1?"Se resultat":"Neste";
+}
+function pick(k){
+  if(locked)return;locked=true;
+  const d=pool[i],bs=[...document.querySelectorAll(".opt")];
+  bs.forEach(b=>b.disabled=true);
+  bs[d.k].classList.add("ok");
+  if(k===d.k){ok++;$("fb").textContent="Riktig";$("fb").className="fb ok"}
+  else{bs[k].classList.add("bad");wrong.push({d,k});$("fb").textContent="Feil. Riktig svar er "+L[d.k]+") "+d.o[d.k];$("fb").className="fb bad"}
+  $("score").textContent="Riktig: "+ok;
+  $("next").disabled=false;$("next").focus();
+}
+function finish(){
+  show("done");
+  $("final").textContent=ok+" av "+pool.length;
+  $("pct").textContent=Math.round(ok/pool.length*100)+" % riktig";
+  const w=$("wrong");w.innerHTML="";
+  wrong.forEach(({d,k})=>{
+    const r=document.createElement("div");r.className="rev";
+    const a=document.createElement("small");a.textContent="EKS"+d.e+", nr. "+d.n;
+    const q=document.createElement("div");q.textContent=d.q;
+    const m=document.createElement("div");m.textContent="Du svarte: "+L[k]+") "+d.o[k]+" – riktig: "+L[d.k]+") "+d.o[d.k];
+    r.append(a,q,m);w.appendChild(r);
+  });
+  $("again").classList.toggle("hide",!wrong.length);
+}
+$("next").onclick=()=>{i++;i<pool.length?render():finish()};
+$("begin").onclick=()=>{
+  let l=DATA.filter(d=>sel.has(String(d.e)));
+  begin($("shuf").checked?shuffle(l):l);
+};
+$("again").onclick=()=>begin(wrong.map(x=>x.d));
+$("home").onclick=()=>show("start");
+document.addEventListener("keydown",e=>{
+  if($("quiz").classList.contains("hide"))return;
+  const n=parseInt(e.key,10);
+  if(n>=1&&n<=4)pick(n-1);
+  else if(e.key==="Enter"&&!$("next").disabled)$("next").click();
+});
+chips();
+</script></body></html>
